@@ -13,7 +13,7 @@
   --sl-color-gray-6: #171d28;
   --sl-color-black: #080b12;
   --sl-content-width: 52rem;
-  --sl-text-5xl: clamp(3rem, 7vw, 5.6rem);
+  --sl-text-5xl: clamp(2.375rem, 3.4vw, 2.75rem);
 }
 
 :root[data-theme="light"] {
@@ -63,26 +63,81 @@ input:focus-visible {
   font-weight: 800;
 }
 
-.hero {
-  position: relative;
-  overflow: hidden;
-  border-block: 1px solid color-mix(in srgb, var(--sl-color-accent) 24%, transparent);
-  background:
-    radial-gradient(circle at 82% 12%, color-mix(in srgb, var(--sl-color-accent) 22%, transparent), transparent 31rem),
-    linear-gradient(135deg, color-mix(in srgb, var(--sl-color-accent-low) 32%, transparent), transparent 58%);
+[data-has-hero] main .sl-container {
+  max-width: 52rem;
+  margin-inline: auto;
 }
+
+.hero {
+  grid-template-columns: 1fr;
+  padding: 2.75rem 0 2rem;
+}
+
+main h1 { text-wrap: balance; }
 
 .hero h1 {
-  max-width: 14ch;
-  letter-spacing: -0.055em;
-  line-height: 0.98;
+  font-size: clamp(2.1rem, 5vw, 3.4rem);
+  letter-spacing: -0.025em;
+  line-height: 1.25;
 }
 
-.hero .tagline {
-  max-width: 44rem;
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  line-height: 1.75;
+.hero .stack {
+  gap: 1.35rem;
+  text-align: start;
 }
+
+.hero .copy { align-items: flex-start; }
+.hero .actions { justify-content: flex-start; gap: 0.75rem; }
+
+.hero .tagline {
+  max-width: 34em;
+  font-size: 1.125rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+}
+
+[data-has-hero] .sl-markdown-content h2 {
+  font-size: clamp(1.4rem, 3vw, 1.65rem);
+  margin-top: 0;
+  line-height: 1.45;
+}
+
+[data-has-hero] .sl-markdown-content .level-h2:not(:first-child) {
+  margin-top: 2rem;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--sl-color-gray-5);
+}
+
+[data-has-hero] .sl-markdown-content li { margin-block: 0.75rem; }
+[data-has-hero] .sl-markdown-content li::marker { color: var(--sl-color-accent); font-weight: 650; }
+[data-has-hero] .sl-markdown-content :is(p, li) a,
+.sl-markdown-content:has(#已公开教程索引) :is(p, li) a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  vertical-align: middle;
+}
+
+.sidebar-content :is(summary, a) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+[data-has-hero] .sl-markdown-content p:last-child { margin-top: 1.75rem; }
+
+.sl-markdown-content:has(#已公开教程索引) ul {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+.sl-markdown-content:has(#已公开教程索引) ul li {
+  margin: 0;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid var(--sl-color-gray-5);
+}
+.sl-markdown-content:has(#已公开教程索引) .sl-heading-wrapper :is(h2, h3) { margin-top: 1.35em; }
+.sl-markdown-content:has(#已公开教程索引) .level-h3 h3 { font-size: 1.25rem; }
+.sl-markdown-content:has(#已公开教程索引) .level-h2 h2 { font-size: 1.6rem; }
 
 .sl-link-button {
   min-height: 44px;
@@ -126,9 +181,9 @@ input:focus-visible {
 }
 
 @media (max-width: 50rem) {
-  .hero {
-    padding-block: 2rem;
-  }
+  .hero { padding: 1.25rem 0; }
+  .hero .tagline { font-size: 1rem; }
+  .hero .actions .sl-link-button { padding-inline: 0.85rem; font-size: 0.92rem; }
 
   .sl-markdown-content table {
     display: block;

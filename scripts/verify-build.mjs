@@ -215,11 +215,24 @@ for (const [title, canonical] of finalCourseEntries) {
 
 const homeHtml = renderedPages.find(([path]) => path === "index.html")?.[2] ?? "";
 const roadmapHtml = renderedPages.find(([path]) => path === "roadmap/index.html")?.[2] ?? "";
-if (!homeHtml.includes("课程方向已经固定")) {
-  failures.push("Home page is missing the fixed course direction statement");
+// Verify lesson links in the article itself, independently of the shared sidebar.
+const mainContent = (html) => html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] ?? "";
+const guide = mainContent(homeHtml);
+const roadmap = mainContent(roadmapHtml);
+for (const phrase of ["业务", "一线", "验收", "交给同事"]) {
+  if (!guide.includes(phrase)) failures.push(`Missing delivery exercise on the guide page: ${phrase}`);
 }
-if (!roadmapHtml.includes("课程北极星：战略、一线与工程必须贯通")) {
-  failures.push("Roadmap is missing the course north-star statement");
+for (const path of ["roadmap", "what-is-fde", "skills", "projects", "portfolio", "interview"]) {
+  if (!guide.includes(`href="./${path}/"`)) failures.push(`Missing guide shortcut: ${path}`);
+}
+if (!roadmap.includes('id="已公开教程索引"') || !roadmap.includes("24 周标准路线")) {
+  failures.push("Missing standard learning path or existing lesson index anchor");
+}
+const lessonLinks = [...roadmap.matchAll(/href="(\.\.\/course\/week-[^"]+\/)"/g)]
+  .map(([, href]) => new URL(href, `${baseUrl}/roadmap/`).href);
+const lessonPages = pages.filter(([file]) => file.startsWith("course/")).map(([, url]) => url);
+if (lessonLinks.length !== 24 || lessonPages.some((url, index) => lessonLinks[index] !== url)) {
+  failures.push("The roadmap must link each of the 24 lessons once, in order");
 }
 const structuredDataBlocks = [...homeHtml.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
 if (structuredDataBlocks.length === 0) failures.push("Missing JSON-LD on the home page");
